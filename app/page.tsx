@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 
 const pillars = [
   { number: "01", title: "Read with confidence", copy: "Stories that make reading feel exciting, relevant and full of possibility." },
@@ -78,7 +78,6 @@ const galleryImages = [
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [sliderPaused, setSliderPaused] = useState(false);
-  const [isDonateOpen, setIsDonateOpen] = useState(false);
 
   const activeProduct = products[activeSlide];
 
@@ -100,56 +99,6 @@ export default function Home() {
     return () => window.clearInterval(sliderTimer);
   }, [sliderPaused]);
 
-  const openDonateModal = () => setIsDonateOpen(true);
-  const closeDonateModal = () => setIsDonateOpen(false);
-
-  const handleDonationSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") || "");
-    const email = String(formData.get("email") || "");
-    const phone = String(formData.get("phone") || "");
-    const quantity = String(formData.get("quantity") || "1");
-    const organisation = String(formData.get("organisation") || "");
-    const message = String(formData.get("message") || "");
-
-    const subject = encodeURIComponent("Donate a Book enquiry");
-    const body = encodeURIComponent(
-      [
-        "Donate a Book enquiry",
-        "",
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "Not provided"}`,
-        `Number of books: ${quantity}`,
-        `School / organisation: ${organisation || "Not provided"}`,
-        "",
-        "Message:",
-        message || "No additional message.",
-      ].join("\n")
-    );
-
-    window.location.href = `mailto:partnerships@maphirisbooks.co.za?subject=${subject}&body=${body}`;
-  };
-
-  useEffect(() => {
-    if (!isDonateOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeDonateModal();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isDonateOpen]);
 
   return (
     <main>
@@ -431,18 +380,18 @@ export default function Home() {
       <section className="foundation-section shell" id="foundation">
         <div className="foundation-card">
           <div>
-            <p className="eyebrow eyebrow-light">Buy one. Donate one. Empower one.</p>
-            <h2>Help place a powerful story in a child’s hands.</h2>
-            <p>Your support helps Grade 6 and 7 learners in under-resourced schools discover reading, financial confidence and the courage to dream bigger.</p>
-            <button className="button button-pink" type="button" onClick={openDonateModal}>
-              Donate a book <span>→</span>
-            </button>
+            <p className="eyebrow eyebrow-light">Maphiri Foundation NPC</p>
+            <h2>Building literacy, confidence and opportunity.</h2>
+            <p>The Maphiri Foundation NPC focuses on literacy development, financial education and entrepreneurship skills for young people in township and rural communities.</p>
+            <a className="button button-pink" href="/foundation">
+              Learn about the Foundation <span>→</span>
+            </a>
           </div>
           <div className="foundation-stat">
-            <strong>1</strong>
+            <strong>3</strong>
             <span>
-              book can begin<br />
-              a new story
+              focus areas for<br />
+              young learners
             </span>
           </div>
         </div>
@@ -481,7 +430,6 @@ export default function Home() {
           <div>
             <h3>Get involved</h3>
             <a href="/books">Shop</a>
-            <button className="footer-link-button" type="button" onClick={openDonateModal}>Donate a book</button>
             <a href="/contact?topic=partnerships">Partnerships</a>
             <a href="/contact">Contact us</a>
           </div>
@@ -504,121 +452,6 @@ export default function Home() {
         </div>
       </footer>
 
-      {isDonateOpen && (
-        <div
-          className="donate-modal-backdrop"
-          onMouseDown={closeDonateModal}
-        >
-          <div
-            className="donate-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="donate-modal-title"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <button
-              className="donate-modal-close"
-              type="button"
-              onClick={closeDonateModal}
-              aria-label="Close donation form"
-            >
-              ×
-            </button>
-
-            <div className="donate-modal-heading">
-              <p className="eyebrow">Buy one. Donate one. Empower one.</p>
-              <h2 id="donate-modal-title">Donate a book</h2>
-              <p>
-                Help place Maphiri’s Marvellous Money Moves in the hands of a
-                Grade 6 or 7 learner who needs it most.
-              </p>
-            </div>
-
-            <form className="donate-form" onSubmit={handleDonationSubmit}>
-              <div className="donate-form-grid">
-                <label>
-                  <span>Full name *</span>
-                  <input
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder="Your full name"
-                  />
-                </label>
-
-                <label>
-                  <span>Email address *</span>
-                  <input
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    placeholder="you@example.com"
-                  />
-                </label>
-
-                <label>
-                  <span>Phone number</span>
-                  <input
-                    type="tel"
-                    name="phone"
-                    autoComplete="tel"
-                    placeholder="+27 ..."
-                  />
-                </label>
-
-                <label>
-                  <span>Number of books *</span>
-                  <input
-                    type="number"
-                    name="quantity"
-                    min="1"
-                    defaultValue="1"
-                    required
-                  />
-                </label>
-              </div>
-
-              <label>
-                <span>School / organisation</span>
-                <input
-                  type="text"
-                  name="organisation"
-                  placeholder="Optional"
-                />
-              </label>
-
-              <label>
-                <span>Message</span>
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="Tell us anything we should know about your donation."
-                />
-              </label>
-
-              <div className="donate-form-actions">
-                <button
-                  className="button button-outline"
-                  type="button"
-                  onClick={closeDonateModal}
-                >
-                  Cancel
-                </button>
-
-                <button className="button button-primary" type="submit">
-                  Send donation enquiry <span>→</span>
-                </button>
-              </div>
-
-              <p className="donate-form-note">
-                Submitting opens your email app with the form details pre-filled.
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

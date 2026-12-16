@@ -11,7 +11,7 @@ const galleryImages = [
   { src: "/assets/6.png", alt: "Maphiri reading and learning artwork" },
   { src: "/assets/7.png", alt: "Maphiri community artwork" },
   { src: "/assets/characters-line.png", alt: "Characters from Maphiri’s stories" },
-  { src: "/assets/donate-school-group.jpg", alt: "Learners together at school" },
+  { src: "/assets/foundation-learners.jpg", alt: "Learners together at school" },
   { src: "/assets/student-classroom.jpg", alt: "Learner in a classroom" },
   { src: "/assets/partner-children.jpg", alt: "Children participating in a group activity" },
 ];
@@ -106,7 +106,6 @@ export default function GalleryPage() {
           <div>
             <h3>Get involved</h3>
             <a href="/foundation">Foundation</a>
-            <a href="/contact?topic=donate-book">Donate a book</a>
             <a href="/contact?topic=partnerships">Partnerships</a>
             <a href="/contact">Contact us</a>
           </div>

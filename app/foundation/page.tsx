@@ -1,16 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useRef } from "react";
 
 const work = [
   {
-    title: "School-based book donation drives",
+    title: "School-based literacy initiatives",
     icon: "book",
   },
   {
@@ -110,23 +105,8 @@ function WorkIcon({ type }: { type: WorkIconType }) {
   );
 }
 
-const corporate = [
-  "Sponsor school kits that include the book, activity workbooks and workshop materials",
-  "Develop brand-integrated financial literacy content and budgeting tools for kids",
-  "Run employee engagement initiatives that sponsor book donations",
-  "Co-host workshops in schools or communities you already support",
-];
-
-const philanthropists = [
-  "Fund large-scale book donations to rural or township schools",
-  "Support mobile money workshops in underserved areas",
-  "Create named bursaries or mini-grants for child-run micro-enterprises",
-  "Build a legacy of knowledge, not just aid",
-];
 
 export default function FoundationPage() {
-  const [isDonateOpen, setIsDonateOpen] = useState(false);
-
   const workSliderRef = useRef<HTMLDivElement>(null);
 
 const scrollWorkSlider = (direction: "previous" | "next") => {
@@ -143,49 +123,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
   });
 };
 
-  const openDonateModal = () => setIsDonateOpen(true);
-  const closeDonateModal = () => setIsDonateOpen(false);
-
-  const handleDonationSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const subject = encodeURIComponent("Donate a Book enquiry");
-    const body = encodeURIComponent(
-      [
-        "Donate a Book enquiry",
-        "",
-        `Name: ${String(formData.get("name") || "")}`,
-        `Email: ${String(formData.get("email") || "")}`,
-        `Phone: ${String(formData.get("phone") || "Not provided")}`,
-        `Number of books: ${String(formData.get("quantity") || "1")}`,
-        `School / organisation: ${String(formData.get("organisation") || "Not provided")}`,
-        "",
-        "Message:",
-        String(formData.get("message") || "No additional message."),
-      ].join("\n")
-    );
-
-    window.location.href = `mailto:partnerships@maphirisbooks.co.za?subject=${subject}&body=${body}`;
-  };
-
-  useEffect(() => {
-    if (!isDonateOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeDonateModal();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isDonateOpen]);
 
   return (
     <main className="foundation-page">
@@ -249,14 +186,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
               <span>Financial education</span>
               <span>Entrepreneurship skills</span>
             </div>
-
-            <button
-              className="button button-primary foundation-header-donate"
-              type="button"
-              onClick={openDonateModal}
-            >
-              Donate a book <span>→</span>
-            </button>
           </div>
         </div>
       </section>
@@ -265,7 +194,7 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
         <div className="shell foundation-impact-grid">
           <div className="foundation-impact-image">
             <Image
-              src="/assets/donate-school-group.jpg"
+              src="/assets/foundation-learners.jpg"
               alt="Learners together at school"
               width={1000}
               height={760}
@@ -283,66 +212,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
               relevant narrative designed to engage young readers.
             </p>
             <br/>
-
-            <button
-              className="button button-light"
-              type="button"
-              onClick={openDonateModal}
-            >
-              Support the mission <span>→</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="foundation-partners">
-        <div className="shell">
-          <div className="foundation-partners-heading">
-            <p className="eyebrow">Partner with us</p>
-
-            <p>
-              Whether you are building a CSI programme or supporting education
-              through philanthropy, there are practical ways to help us put
-              literacy, entrepreneurship and financial skills into more young hands.
-            </p>
-          </div>
-
-          <div className="foundation-partner-list">
-            <article className="foundation-partner-row">
-              <div className="foundation-partner-number">01</div>
-
-              <div className="foundation-partner-copy">
-                <p className="eyebrow">For corporates & brands</p>
-                <h3>Make financial literacy part of your CSI strategy.</h3>
-              </div>
-
-              <div className="foundation-partner-benefits">
-                {corporate.map((item) => (
-                  <div className="foundation-partner-benefit" key={item}>
-                    <span aria-hidden="true">↗</span>
-                    <p>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            <article className="foundation-partner-row">
-              <div className="foundation-partner-number">02</div>
-
-              <div className="foundation-partner-copy">
-                <p className="eyebrow">For philanthropists</p>
-                <h3>Your giving can go further.</h3>
-              </div>
-
-              <div className="foundation-partner-benefits">
-                {philanthropists.map((item) => (
-                  <div className="foundation-partner-benefit" key={item}>
-                    <span aria-hidden="true">↗</span>
-                    <p>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -350,8 +219,13 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
       <section className="foundation-work">
   <div className="shell">
     <div className="foundation-work-heading">
+      <div>
+        <p className="eyebrow">What we do</p>
+        <h2>Practical programmes for <em>young learners.</em></h2>
+      </div>
 
       <div className="foundation-work-heading-right">
+        <p>Our work brings together reading, financial education and entrepreneurship in ways that are practical, relevant and engaging for young people.</p>
 
         <div className="foundation-work-controls">
           <button
@@ -410,19 +284,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
   </div>
       </section>
 
-      <section className="foundation-final-cta">
-        <div className="shell foundation-final-cta-inner">
-          <div>
-            <p className="eyebrow eyebrow-light">Let’s build this future, together.</p>
-            <h2>A partnership built around real impact.</h2>
-          </div>
-
-          <a className="button button-light" href="/contact?topic=partnerships">
-            Partner with us <span>→</span>
-          </a>
-        </div>
-      </section>
-
       <footer>
         <div className="shell footer-grid">
           <div>
@@ -444,13 +305,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
           <div>
             <h3>Get involved</h3>
             <a href="/foundation">Foundation</a>
-            <button
-              className="footer-link-button"
-              type="button"
-              onClick={openDonateModal}
-            >
-              Donate a book
-            </button>
             <a href="/contact?topic=partnerships">Partnerships</a>
             <a href="/contact">Contact us</a>
           </div>
@@ -472,92 +326,6 @@ const scrollWorkSlider = (direction: "previous" | "next") => {
           <span>Instagram · Facebook · TikTok</span>
         </div>
       </footer>
-
-      {isDonateOpen && (
-        <div className="donate-modal-backdrop" onMouseDown={closeDonateModal}>
-          <div
-            className="donate-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="donate-modal-title"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <button
-              className="donate-modal-close"
-              type="button"
-              onClick={closeDonateModal}
-              aria-label="Close donation form"
-            >
-              ×
-            </button>
-
-            <div className="donate-modal-heading">
-              <p className="eyebrow">Buy one. Donate one. Empower one.</p>
-              <h2 id="donate-modal-title">Donate a book</h2>
-              <p>
-                Help place Maphiri’s Marvellous Money Moves in the hands of a
-                Grade 6 or 7 learner who needs it most.
-              </p>
-            </div>
-
-            <form className="donate-form" onSubmit={handleDonationSubmit}>
-              <div className="donate-form-grid">
-                <label>
-                  <span>Full name *</span>
-                  <input type="text" name="name" autoComplete="name" required placeholder="Your full name" />
-                </label>
-
-                <label>
-                  <span>Email address *</span>
-                  <input type="email" name="email" autoComplete="email" required placeholder="you@example.com" />
-                </label>
-
-                <label>
-                  <span>Phone number</span>
-                  <input type="tel" name="phone" autoComplete="tel" placeholder="+27 ..." />
-                </label>
-
-                <label>
-                  <span>Number of books *</span>
-                  <input type="number" name="quantity" min="1" defaultValue="1" required />
-                </label>
-              </div>
-
-              <label>
-                <span>School / organisation</span>
-                <input type="text" name="organisation" placeholder="Optional" />
-              </label>
-
-              <label>
-                <span>Message</span>
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="Tell us anything we should know about your donation."
-                />
-              </label>
-
-              <div className="donate-form-actions">
-                <button
-                  className="button button-outline"
-                  type="button"
-                  onClick={closeDonateModal}
-                >
-                  Cancel
-                </button>
-
-                <button className="button button-primary" type="submit">
-                  Send donation enquiry <span>→</span>
-                </button>
-              </div>
-
-              <p className="donate-form-note">
-                Submitting opens your email app with the form details pre-filled.
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

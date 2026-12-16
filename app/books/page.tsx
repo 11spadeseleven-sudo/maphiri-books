@@ -202,7 +202,6 @@ export default function BooksPage() {
           <div>
             <h3>Get involved</h3>
             <a href="/foundation">Foundation</a>
-            <a href="/contact?topic=donate-book">Donate a book</a>
             <a href="/contact?topic=partnerships">Partnerships</a>
             <a href="/contact">Contact us</a>
           </div>

@@ -5,7 +5,6 @@ import { useEffect, useState, type FormEvent } from "react";
 const recipients: Record<string, string> = {
   general: "info@maphirisbooks.co.za",
   books: "info@maphirisbooks.co.za",
-  "donate-book": "info@maphirisbooks.co.za",
   "bulk-orders": "partnerships@maphirisbooks.co.za",
   partnerships: "partnerships@maphirisbooks.co.za",
   speaking: "keamogetswe@maphirisbooks.com",
@@ -96,7 +95,6 @@ export default function ContactPage() {
     const subjectLabels: Record<string, string> = {
       general: "General Maphiri Books enquiry",
       books: "Book enquiry",
-      "donate-book": "Donate a Book enquiry",
       "bulk-orders": "Bulk order enquiry",
       partnerships: "Partnership enquiry",
       speaking: "Speaking / panel engagement enquiry",
@@ -176,7 +174,6 @@ export default function ContactPage() {
               <div className="contact-hero-option-list">
                 <span>Book enquiries</span>
                 <span>School & bulk orders</span>
-                <span>Donate a book</span>
                 <span>Partnerships</span>
                 <span>Speaking & panels</span>
               </div>
@@ -266,7 +263,6 @@ export default function ContactPage() {
             >
               <option value="general">General enquiry</option>
               <option value="books">Book / order enquiry</option>
-              <option value="donate-book">Donate a book</option>
               <option value="bulk-orders">School / bulk order</option>
               <option value="partnerships">Partnership</option>
               <option value="speaking">Speaking / panel engagement</option>
@@ -328,7 +324,6 @@ export default function ContactPage() {
           <div>
             <h3>Get involved</h3>
             <a href="/foundation">Foundation</a>
-            <a href="/contact?topic=donate-book">Donate a book</a>
             <a href="/contact?topic=partnerships">Partnerships</a>
             <a href="/contact">Contact us</a>
           </div>
